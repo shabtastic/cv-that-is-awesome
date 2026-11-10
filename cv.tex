@@ -319,7 +319,7 @@
 
 % NOTE: entries using the `usera` field bypass the name formatter entirely.
 % Bold your name manually there using \cvbibname{}, e.g.:
-%   usera = {\cvbibname{Hakimi,~S}\cvfnmark{equalcontrib}, ...}
+%   usera = {\cvbibname{Hakimi, S.}\cvfnmark{equalcontrib}, ...}
 
 %------------------------------------------------------------------------------
 % CUSTOM AUTHOR STRING — uses built-in `usera` field
@@ -329,11 +329,14 @@
 % LaTeX string. Biber always passes `usera` through as a literal (no parsing).
 %
 % Use \cvbibname{} (not \textbf{}) for bold names — it uses \bfseries which
-% works reliably in Awesome-CV's fontspec context. Use ~ for spaces inside
-% name initials, e.g. "Hakimi,~S" to prevent TeX from dropping the space.
+% works reliably in Awesome-CV's fontspec context. Match the rendered style
+% of normal entries: "Family, I.~I." with a ~ between initials, ", and"
+% before the last of 3+ names, and \isdot after a final initial so biblatex
+% doesn't double the period. If the list ends in a \cvfnmark, end it with
+% \nopunct\addspace instead, or a period lands after the superscript.
 %
 % Example:
-%   usera = {\cvbibname{Hakimi,~S}\cvfnmark{equalcontrib}, Lee,~J\cvfnmark{equalcontrib}},
+%   usera = {\cvbibname{Hakimi, S.}\cvfnmark{equalcontrib} and Lee, J.\cvfnmark{equalcontrib}},
 %
 % When `usera` is present it replaces the normal \printnames{author} output.
 % When absent, \printnames{author} runs normally (with default format applied).
