@@ -291,6 +291,16 @@ def check_entry(entry: str, file_name: str, report: Report) -> dict:
         report.warn(where, f"DOI does not look like a valid '10.x/...' "
                            f"string: {doi_raw!r}")
 
+    # 3b. biblatex already prints the doi field, so a note that links the
+    # same DOI renders the link twice in the CV.
+    if doi:
+        note = _extract_braced_field(entry, "note")
+        for link in re.findall(r"doi\.org/([^}\s]+)", note):
+            if normalize_doi(link) == doi:
+                report.error(where, f"note repeats the DOI {doi_raw!r} as a "
+                                    f"URL; drop the note")
+                break
+
     # 4. Keyword tagging
     kw_raw = _extract_braced_field(entry, "keywords").strip()
     kw_set = {k.strip().lower() for k in kw_raw.split(",") if k.strip()}

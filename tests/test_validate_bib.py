@@ -216,3 +216,14 @@ class TestFailureModes:
         r = run([], cwd=bad_repo)
         assert r.returncode == 1
         assert "journals.bib:order" in r.stdout and "'p'" in r.stdout
+
+    def test_note_repeating_doi_link_is_error(self, bad_repo):
+        # biblatex already prints the doi field, so a note holding the same
+        # DOI as a URL shows the link twice in the CV.
+        (bad_repo / "refs" / "ok.bib").write_text(
+            "@article{a, title={X}, author={A}, year={2020}, journal={J}, "
+            "doi={10.1/abc}, note={\\url{https://doi.org/10.1/ABC}}}\n"
+        )
+        r = run(["--no-cvtex"], cwd=bad_repo)
+        assert r.returncode == 1
+        assert "repeats the DOI" in r.stdout
