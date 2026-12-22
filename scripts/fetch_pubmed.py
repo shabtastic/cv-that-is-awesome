@@ -55,14 +55,13 @@ REJECTED_FILE       = Path("refs/.pubmed_rejected.json")
 ESEARCH_URL         = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi"
 EFETCH_URL          = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
 TOOL_NAME           = "cv_updater"
-ADMIN_EMAIL         = "shabnamhakimi@gmail.com"
 # ---------------------------------------------------------------------------
 
 
 def esearch(term: str, retmax: int = 200) -> set:
     """Run a PubMed esearch and return the set of matching PMIDs."""
     params = dict(db="pubmed", term=term, retmax=retmax,
-                  retmode="json", tool=TOOL_NAME, email=ADMIN_EMAIL)
+                  retmode="json", tool=TOOL_NAME)
     r = requests.get(ESEARCH_URL, params=params, timeout=15)
     r.raise_for_status()
     return set(r.json()["esearchresult"]["idlist"])
@@ -71,7 +70,7 @@ def esearch(term: str, retmax: int = 200) -> set:
 def fetch_pubmed_records(pmids: list) -> ET.Element:
     params = dict(db="pubmed", id=",".join(pmids),
                   retmode="xml", rettype="abstract",
-                  tool=TOOL_NAME, email=ADMIN_EMAIL)
+                  tool=TOOL_NAME)
     r = requests.get(EFETCH_URL, params=params, timeout=30)
     r.raise_for_status()
     return ET.fromstring(r.text)

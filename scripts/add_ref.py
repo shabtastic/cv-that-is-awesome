@@ -45,7 +45,6 @@ from _shared import (  # noqa: E402
 CROSSREF_URL = "https://api.crossref.org/works"
 EFETCH_URL   = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
 TOOL_NAME    = "cv_updater"
-ADMIN_EMAIL  = "shabnamhakimi@gmail.com"
 
 BIB_CHOICES = {
     "1": ("refs/journals.bib",      "journals",       "article"),
@@ -67,7 +66,7 @@ def fetch_by_doi(doi: str) -> str:
     """Fetch metadata from Crossref and return a BibTeX string."""
     url = f"{CROSSREF_URL}/{doi.strip()}"
     try:
-        r = requests.get(url, headers={"User-Agent": f"{TOOL_NAME} ({ADMIN_EMAIL})"},
+        r = requests.get(url, headers={"User-Agent": TOOL_NAME},
                          timeout=15)
         r.raise_for_status()
     except Exception as e:
@@ -134,7 +133,7 @@ def _doi_template(doi: str) -> str:
 def fetch_by_pmid(pmid: str) -> str:
     """Fetch metadata from PubMed efetch and return a BibTeX string."""
     params = dict(db="pubmed", id=pmid.strip(), retmode="xml",
-                  rettype="abstract", tool=TOOL_NAME, email=ADMIN_EMAIL)
+                  rettype="abstract", tool=TOOL_NAME)
     try:
         r = requests.get(EFETCH_URL, params=params, timeout=15)
         r.raise_for_status()

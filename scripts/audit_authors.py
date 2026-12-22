@@ -58,8 +58,7 @@ from pathlib import Path
 
 REFS_DIR = Path(__file__).resolve().parent.parent / "refs"
 ENTRY_RE = re.compile(r"@(\w+)\{([^,]+),(.*?)\n\}", re.S)
-MAILTO = "shabnamhakimi@gmail.com"  # Crossref polite pool
-USER_AGENT = f"cv-bib-audit/1.0 (mailto:{MAILTO})"
+USER_AGENT = "cv-bib-audit/1.0"
 
 
 def norm(s: str) -> str:
@@ -123,8 +122,7 @@ def fetch(doi: str):
         fams = [c.get("familyName") or c.get("name", "") for c in creators]
         return [f for f in fams if f], "datacite"
 
-    url = ("https://api.crossref.org/works/" + urllib.parse.quote(doi, safe="")
-           + f"?mailto={MAILTO}")
+    url = "https://api.crossref.org/works/" + urllib.parse.quote(doi, safe="")
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     msg = json.load(urllib.request.urlopen(req, timeout=30))["message"]
     return [a["family"] for a in msg.get("author", []) if a.get("family")], "crossref"

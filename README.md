@@ -75,7 +75,6 @@ ORCID_ID = "0000-0003-4122-6041"
 **`scripts/fetch_pubmed.py`**
 ```python
 PUBMED_AUTHOR = "Hakimi S"
-ADMIN_EMAIL   = "you@example.com"   # required by NCBI policy
 ```
 
 **`scripts/fetch_patents.py`** — requires a free USPTO Open Data Portal API key:
