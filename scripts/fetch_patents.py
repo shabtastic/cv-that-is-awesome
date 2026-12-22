@@ -70,7 +70,7 @@ ODP_APP_URL    = "https://api.uspto.gov/api/v1/patent/applications/{appnum}/meta
 
 HEADERS = {
     "Accept": "application/json",
-    "User-Agent": "cv-updater/1.0 (shabnamhakimi@gmail.com)",
+    "User-Agent": "cv-updater/1.0",
 }
 
 
